@@ -1,0 +1,20 @@
+// UPDATED MESSAGE HANDLER - Use this in Zoho Cliq Bot
+// This gets the AI response and sends it back
+
+messageText = message;
+
+url = "https://backend-1pdmxtewr-8t6q2i4rkeudgjws-projects.vercel.app/cliq/webhook?secret=demo_secret_123";
+
+// Build JSON with the message
+jsonData = "{\"text\":\"" + messageText + "\",\"sender_id\":\"zoho_user\",\"sender_email\":\"user@zoho.com\",\"chat_id\":\"chat123\",\"timestamp\":1234567890000,\"target_user_id\":\"1001\"}";
+
+headers = Map();
+headers.put("Content-Type","application/json");
+
+resp = postUrl(url, jsonData, headers);
+
+// Parse the response to get AI's reply
+aiResponse = resp.get("text");
+
+// Return the AI's response
+return {"text": aiResponse};

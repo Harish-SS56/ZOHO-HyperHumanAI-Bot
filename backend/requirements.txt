@@ -1,0 +1,15 @@
+fastapi
+uvicorn[standard]
+pydantic
+pydantic-settings
+sqlalchemy
+aiomysql
+aiosqlite
+asyncpg
+psycopg2-binary
+cryptography
+httpx
+python-dotenv
+alembic
+python-multipart
+dateparser

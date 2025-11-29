@@ -1,0 +1,38 @@
+// Zoho Cliq Bot Message Handler - Copy this to your bot configuration
+
+response = Map();
+
+// Get the message text
+messageText = message.get("text");
+
+// Backend webhook URL - UPDATE THIS AFTER EACH DEPLOYMENT
+url = "https://backend-afdzzxhfa-8t6q2i4rkeudgjws-projects.vercel.app/cliq/webhook?secret=demo_secret_123";
+
+// Prepare JSON payload
+headers = {"Content-Type": "application/json"};
+
+// Create proper JSON string
+jsonData = "{\"text\":\"" + messageText + "\",\"sender_id\":\"zoho_user\",\"sender\":{\"id\":\"zoho_user\",\"email\":\"user@zoho.com\"},\"chat\":{\"id\":\"test_chat\"},\"timestamp\":" + currentTimeMillis() + "}";
+
+info "Sending to backend: " + jsonData;
+
+// Send POST request
+resp = postUrl(url, jsonData, headers);
+
+info "Backend response: " + resp;
+
+// Parse response
+try {
+    respMap = resp.toMap();
+    aiReply = respMap.get("text");
+    if (aiReply != null) {
+        response.put("text", aiReply);
+    } else {
+        response.put("text", "✅ Message received!");
+    }
+} catch (e) {
+    info "Error parsing response: " + e;
+    response.put("text", "✅ Message received!");
+}
+
+return response;

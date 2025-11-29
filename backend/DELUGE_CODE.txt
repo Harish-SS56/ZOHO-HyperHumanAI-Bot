@@ -1,0 +1,43 @@
+// UPDATED Message Handler - Use this in your Zoho Cliq Bot
+// This properly formats the message as JSON
+
+msg = message;
+
+// Build JSON manually since Zoho Deluge doesn't have great JSON support
+text = "";
+sender_id = "";
+sender_email = "";
+chat_id = "";
+
+if(msg != null)
+{
+    text = ifnull(msg.get("text"), "");
+    
+    // Get sender info
+    sender = ifnull(msg.get("sender"), Map());
+    sender_id = ifnull(sender.get("id"), "");
+    sender_email = ifnull(sender.get("email"), "");
+    
+    // Get chat info
+    chat = ifnull(msg.get("chat"), Map());
+    chat_id = ifnull(chat.get("id"), "");
+}
+
+// Build JSON string manually
+json_data = "{";
+json_data = json_data + "\"text\":\"" + text + "\",";
+json_data = json_data + "\"sender\":{\"id\":\"" + sender_id + "\",\"email\":\"" + sender_email + "\"},";
+json_data = json_data + "\"chat\":{\"id\":\"" + chat_id + "\"},";
+json_data = json_data + "\"timestamp\":" + zoho.currenttime.toMilliSecs();
+json_data = json_data + "}";
+
+info "Sending JSON: " + json_data;
+
+url = "https://backend-qr6gtewji-8t6q2i4rkeudgjws-projects.vercel.app/cliq/webhook?secret=demo_secret_123";
+headers = Map();
+headers.put("Content-Type","application/json");
+
+resp = postUrl(url, json_data, headers);
+info "Forward response: " + resp.toString();
+
+return {"text":"Message received!"};

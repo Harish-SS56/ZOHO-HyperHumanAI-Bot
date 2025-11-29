@@ -1,0 +1,49 @@
+# Environment files (NEVER commit these!)
+.env
+*.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+ENV/
+.venv/
+*.egg-info/
+dist/
+build/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+
+# Database
+*.db
+*.sqlite3
+
+# Logs
+*.log
+logs/
+
+# Node modules (frontend)
+node_modules/
+.npm
+
+# Build outputs
+frontend/dist/
+frontend/build/
+
+# Docker
+.docker/
+
+# Misc
+*.bak
+*.tmp
+.cache/

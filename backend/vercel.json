@@ -1,0 +1,29 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "api/index.py",
+      "use": "@vercel/python"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "api/index.py"
+    }
+  ],
+  "regions": ["iad1"],
+  "env": {
+    "PYTHONPATH": ".",
+    "DATABASE_URL": "postgresql+asyncpg://neondb_owner:npg_VumthpIWa0L9@ep-spring-grass-a83rvoxb-pooler.eastus2.azure.neon.tech/neondb",
+    "LLM_PROVIDER": "gemini",
+    "GEMINI_API_KEY": "AIzaSyANnMHyl0oVqqmAC1Ku0IR3Cn7PVABMQno",
+    "GEMINI_MODEL": "gemini-2.0-flash-exp",
+    "OPENROUTER_API_KEY": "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",
+    "OPENROUTER_MODEL": "google/gemini-2.0-flash-exp:free",
+    "ZOHO_BOT_TOKEN": "demo_bot_token",
+    "WEBHOOK_SECRET": "demo_secret_123",
+    "WIDGET_API_TOKEN": "secret",
+    "LOG_LEVEL": "INFO"
+  }
+}

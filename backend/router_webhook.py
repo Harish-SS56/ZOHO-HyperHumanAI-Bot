@@ -275,21 +275,23 @@ async def webhook_endpoint(
             decision = Decision(action="reply_directly", auto_send=not p_data.dnd, reply=reply_text)
         
         # Handle task creation SYNCHRONOUSLY (Vercel doesn't run background tasks reliably)
-        if decision.action == "create_task" and decision.create_commitment:
+        # Use keyword detection since LLM JSON parsing is unreliable
+        task_keywords = ["create a task", "create task", "remind me", "schedule", "follow up", "don't forget"]
+        message_lower = message_text.lower()
+        is_task_request = any(keyword in message_lower for keyword in task_keywords)
+        
+        if is_task_request:
             task_engine = TaskEngine(db)
-            due = None
-            if decision.create_commitment.due_date:
-                try:
-                    due = datetime.fromisoformat(decision.create_commitment.due_date)
-                except:
-                    pass
+            # Extract task text - use the full message
+            task_text = message_text
+            
             await task_engine.create_commitment(
                 user_id, 
-                decision.create_commitment.text, 
-                due, 
+                task_text, 
+                None,  # No due date parsing for simplicity
                 payload.dict()
             )
-            logger.info(f"Created task for {user_id}: {decision.create_commitment.text}")
+            logger.info(f"Created task for {user_id}: {task_text}")
         
         # If DND is ON, create draft immediately (not in background)
         if p_data.dnd:

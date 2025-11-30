@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 const api = axios.create({
-    baseURL: 'https://backend-el1hfg2hs-8t6q2i4rkeudgjws-projects.vercel.app/api', // Vercel production backend
+    baseURL: 'https://backend-n5mfm92ud-8t6q2i4rkeudgjws-projects.vercel.app/api', // Vercel production backend
     headers: {
         'Content-Type': 'application/json',
     },

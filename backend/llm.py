@@ -171,25 +171,11 @@ When someone asks for help:
 - If it's about scheduling/tasks, offer to help organize it
 - If you don't have enough information, ask clarifying questions
 
-IMPORTANT: Detect task/reminder requests like:
-- "Remind me to..."
-- "I need to..."
-- "Schedule a call with..."
-- "Don't forget to..."
-- "Make sure I..."
-
-You must output STRICT JSON in this format:
+You must output valid JSON in this format:
 {{
   "intent": "Task | Question | FYI | Personal | Other",
-  "action": "reply_directly | create_task",
+  "action": "reply_directly",
   "confidence": 0.9,
-  "reply": "Your helpful, friendly response here - be natural and conversational!",
-  "commitment": {{
-    "text": "The task description",
-    "due_date": "YYYY-MM-DDTHH:MM:SS" or null
-  }}
+  "reply": "Your helpful, friendly response here - be natural and conversational!"
 }}
-
-Use action="create_task" when the message asks to remember/remind/schedule something.
-Include the commitment field with task details when action is create_task.
 """
